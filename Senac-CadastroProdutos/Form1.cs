@@ -15,6 +15,13 @@ namespace Senac_CadastroProdutos
             ofdProduto.Filter = "Arquivos de Imagem (*.jpg;*.jpeg;*.png)|*.jpg;*.jpeg;*.png";
 
             ofdProduto.ShowDialog();
+
+            if (ofdProduto.FileName != "")
+            {
+                string caminhoArquivo = ofdProduto.FileName;
+
+                picImagemProduto.Image = System.Drawing.Image.FromFile(caminhoArquivo);
+            }
         }
     }
 }

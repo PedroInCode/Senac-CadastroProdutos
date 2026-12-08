@@ -90,6 +90,7 @@
             picImagemProduto.SizeMode = PictureBoxSizeMode.Zoom;
             picImagemProduto.TabIndex = 1;
             picImagemProduto.TabStop = false;
+            picImagemProduto.Click += btnSelecionar_Click;
             // 
             // lblCategoria
             // 
