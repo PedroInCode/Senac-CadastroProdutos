@@ -1,3 +1,4 @@
+using Senac_CadastroProdutos.Backend.Model;
 using Senac_CadastroProdutos.Backend.Repository;
 
 namespace Senac_CadastroProdutos
@@ -13,6 +14,8 @@ namespace Senac_CadastroProdutos
             this.cbmCategoria.DataSource = CategoriaRepository.ListarCategorias();
             this.cbmCategoria.DisplayMember = "Nome";
             this.cbmCategoria.ValueMember = "Id";
+
+            this.cbmCategoria.SelectedIndex = -1;
 
             this.txtPreco.Text = $"{0:C2}";
         }
@@ -34,5 +37,41 @@ namespace Senac_CadastroProdutos
             }
         }
 
+        private void btnSalvar_Click(object sender, EventArgs e)
+        {
+            string nome = txtNomeProduto.Text;
+            int idCategoria = Convert.ToInt32(cbmCategoria.SelectedValue);
+            decimal preco = Convert.ToDecimal(txtPreco.Text);
+            int quantidade = Convert.ToInt32(nudQuantidade.Value);
+
+            //Recuperando a situação do produto (Ativo ou Inativo) com base no RadioButton selecionado
+            bool situacao = rbAtivado.Checked;
+
+            //Recuperando a imagem do produto como um array de bytes (Blob)
+            byte[] imagemBlob = File.ReadAllBytes(ofdProduto.FileName);
+
+            //Recuperando a URL da imagem do produto (caso seja uma URL externa)
+            string? strImagem = ofdProduto.FileName != "" ? ofdProduto.FileName : null;
+
+            Produto produto = new Produto(
+                nome,
+                idCategoria,
+                preco,
+                quantidade,
+                situacao,
+                strImagem,
+                imagemBlob,
+                ""
+            );
+
+            if(ProdutoRepository.CadastrarProduto(produto) > 0)
+            {
+                MessageBox.Show("Produto salvo com sucesso!", "Sucesso", MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
+            else
+            {
+                MessageBox.Show("Erro ao salvar o produto.", "Erro", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
     }
 }

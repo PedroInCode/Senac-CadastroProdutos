@@ -40,13 +40,13 @@
             lblPreco = new Label();
             txtPreco = new TextBox();
             lblQuantidade = new Label();
-            numericUpDown1 = new NumericUpDown();
+            nudQuantidade = new NumericUpDown();
             ofdProduto = new OpenFileDialog();
             btnSelecionar = new Button();
             btnSalvar = new Button();
             ((System.ComponentModel.ISupportInitialize)picImagemProduto).BeginInit();
             gpbSituacao.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)numericUpDown1).BeginInit();
+            ((System.ComponentModel.ISupportInitialize)nudQuantidade).BeginInit();
             SuspendLayout();
             // 
             // lblNomeProduto
@@ -187,14 +187,14 @@
             lblQuantidade.TabIndex = 8;
             lblQuantidade.Text = "Quantidade:";
             // 
-            // numericUpDown1
+            // nudQuantidade
             // 
-            numericUpDown1.BorderStyle = BorderStyle.FixedSingle;
-            numericUpDown1.Font = new Font("Segoe UI", 10.5F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            numericUpDown1.Location = new Point(256, 196);
-            numericUpDown1.Name = "numericUpDown1";
-            numericUpDown1.Size = new Size(109, 26);
-            numericUpDown1.TabIndex = 9;
+            nudQuantidade.BorderStyle = BorderStyle.FixedSingle;
+            nudQuantidade.Font = new Font("Segoe UI", 10.5F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            nudQuantidade.Location = new Point(256, 196);
+            nudQuantidade.Name = "nudQuantidade";
+            nudQuantidade.Size = new Size(109, 26);
+            nudQuantidade.TabIndex = 9;
             // 
             // ofdProduto
             // 
@@ -234,6 +234,7 @@
             btnSalvar.TabIndex = 12;
             btnSalvar.Text = "Salvar Produto";
             btnSalvar.UseVisualStyleBackColor = false;
+            btnSalvar.Click += btnSalvar_Click;
             // 
             // frm_CadastroProdutos
             // 
@@ -243,7 +244,7 @@
             ClientSize = new Size(728, 310);
             Controls.Add(btnSalvar);
             Controls.Add(btnSelecionar);
-            Controls.Add(numericUpDown1);
+            Controls.Add(nudQuantidade);
             Controls.Add(lblQuantidade);
             Controls.Add(txtPreco);
             Controls.Add(lblPreco);
@@ -265,7 +266,7 @@
             ((System.ComponentModel.ISupportInitialize)picImagemProduto).EndInit();
             gpbSituacao.ResumeLayout(false);
             gpbSituacao.PerformLayout();
-            ((System.ComponentModel.ISupportInitialize)numericUpDown1).EndInit();
+            ((System.ComponentModel.ISupportInitialize)nudQuantidade).EndInit();
             ResumeLayout(false);
             PerformLayout();
         }
@@ -284,7 +285,7 @@
         private Label lblPreco;
         private TextBox txtPreco;
         private Label lblQuantidade;
-        private NumericUpDown numericUpDown1;
+        private NumericUpDown nudQuantidade;
         private OpenFileDialog ofdProduto;
         private Button btnSelecionar;
         private Button btnSalvar;
