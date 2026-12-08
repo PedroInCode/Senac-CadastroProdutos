@@ -6,7 +6,7 @@ namespace Senac_CadastroProdutos.Backend.Data;
 public class Banco
 {
     // String de conexão com os dados do servidor MySQL/MariaDB
-    private static readonly string stringDeConexao = "Server=10.91.45.37;Port=3306;Database=cadastro_produtos;Uid=admin;Pwd=123456;SslMode=None;Connection Timeout=15;";
+    private static readonly string stringDeConexao = "Server=10.91.45.37;Port=3306;Database=cadastro_produtos;Uid=admin;Pwd=12345678;SslMode=None;Connection Timeout=15;";
 
 
     /// <summary>

@@ -2,18 +2,49 @@
 
 public class Produto
 {
-    private int _id;
-    private string _nome;
-    private int _quantidade;
-    private bool _ativo;
+    public Produto(string nome, int idCategoria, decimal preco, int quantidade, bool ativo, string imagemUrl, byte[] imagemBlob, string imagemServidor)
+    {
+        Nome = nome;
+        IdCategoria = idCategoria;
+        Preco = preco;
+        Quantidade = quantidade;
+        Ativo = ativo;
+        ImagemUrl = imagemUrl;
+        ImagemBlob = imagemBlob;
+        ImagemServidor = imagemServidor;
+    }
 
-    // Imagem do produto
-    private string _imgUrl;
-    private byte[] _imgBlob;
-    private string _imgServidor;
+    public Produto(int id, string nome, int categoria, decimal preco, int quantidade, bool ativo, string imagemUrl, byte[] imagemBlob, string imagemServidor)
+    {
+        Id = id;
+        Nome = nome;
+        IdCategoria = categoria;
+        Preco = preco;
+        Quantidade = quantidade;
+        Ativo = ativo;
+        ImagemUrl = imagemUrl;
+        ImagemBlob = imagemBlob;
+        ImagemServidor = imagemServidor;
+    }
 
-    private string _categoria;
-    private Categoria _categoriaObj;
+    public int Id { get; set; }
 
-    
+    public string Nome { get; set; }
+
+    public int IdCategoria { get; set; }
+
+    public decimal Preco { get; set; }
+
+    public int Quantidade { get; set; }
+
+    public bool Ativo { get; set; }
+
+    // Estratégia 1: URL externa
+    public string ImagemUrl { get; set; }
+
+    // Estratégia 2: Imagem armazenada no MySQL
+    public byte[] ImagemBlob { get; set; }
+
+    // Estratégia 3: URL do servidor
+    public string ImagemServidor { get; set; }
 }

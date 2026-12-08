@@ -1,3 +1,5 @@
+using Senac_CadastroProdutos.Backend.Repository;
+
 namespace Senac_CadastroProdutos
 {
     public partial class frm_CadastroProdutos : Form
@@ -5,6 +7,14 @@ namespace Senac_CadastroProdutos
         public frm_CadastroProdutos()
         {
             InitializeComponent();
+        }
+        private void frm_CadastroProdutos_Load(object sender, EventArgs e)
+        {
+            this.cbmCategoria.DataSource = CategoriaRepository.ListarCategorias();
+            this.cbmCategoria.DisplayMember = "Nome";
+            this.cbmCategoria.ValueMember = "Id";
+
+            this.txtPreco.Text = $"{0:C2}";
         }
 
         private void btnSelecionar_Click(object sender, EventArgs e)
@@ -23,5 +33,6 @@ namespace Senac_CadastroProdutos
                 picImagemProduto.Image = System.Drawing.Image.FromFile(caminhoArquivo);
             }
         }
+
     }
 }

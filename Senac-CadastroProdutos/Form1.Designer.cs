@@ -68,6 +68,7 @@
             txtNomeProduto.Name = "txtNomeProduto";
             txtNomeProduto.Size = new Size(444, 26);
             txtNomeProduto.TabIndex = 4;
+            txtNomeProduto.Text = "Produto X";
             // 
             // lblImagem
             // 
@@ -126,13 +127,13 @@
             rbDesativado.Name = "rbDesativado";
             rbDesativado.Size = new Size(91, 21);
             rbDesativado.TabIndex = 1;
-            rbDesativado.TabStop = true;
             rbDesativado.Text = "Desativado";
             rbDesativado.UseVisualStyleBackColor = true;
             // 
             // rbAtivado
             // 
             rbAtivado.AutoSize = true;
+            rbAtivado.Checked = true;
             rbAtivado.Cursor = Cursors.Hand;
             rbAtivado.Font = new Font("Segoe UI", 9.75F, FontStyle.Regular, GraphicsUnit.Point, 0);
             rbAtivado.ForeColor = Color.FromArgb(31, 41, 55);
@@ -146,6 +147,7 @@
             // 
             // cbmCategoria
             // 
+            cbmCategoria.DropDownStyle = ComboBoxStyle.DropDownList;
             cbmCategoria.Font = new Font("Segoe UI", 10.5F, FontStyle.Regular, GraphicsUnit.Point, 0);
             cbmCategoria.FormattingEnabled = true;
             cbmCategoria.Location = new Point(256, 118);
@@ -158,7 +160,7 @@
             lblPreco.AutoSize = true;
             lblPreco.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblPreco.ForeColor = Color.FromArgb(55, 65, 81);
-            lblPreco.Location = new Point(476, 172);
+            lblPreco.Location = new Point(394, 172);
             lblPreco.Name = "lblPreco";
             lblPreco.Size = new Size(46, 17);
             lblPreco.TabIndex = 10;
@@ -168,12 +170,11 @@
             // 
             txtPreco.BorderStyle = BorderStyle.FixedSingle;
             txtPreco.Font = new Font("Segoe UI", 10.5F, FontStyle.Regular, GraphicsUnit.Point, 0);
-            txtPreco.Location = new Point(476, 196);
+            txtPreco.Location = new Point(394, 196);
             txtPreco.Name = "txtPreco";
-            txtPreco.Size = new Size(224, 26);
+            txtPreco.Size = new Size(113, 26);
             txtPreco.TabIndex = 11;
-            txtPreco.Text = "0";
-            txtPreco.TextAlign = HorizontalAlignment.Right;
+            txtPreco.Text = "R$ 0,00";
             // 
             // lblQuantidade
             // 
@@ -192,7 +193,7 @@
             numericUpDown1.Font = new Font("Segoe UI", 10.5F, FontStyle.Regular, GraphicsUnit.Point, 0);
             numericUpDown1.Location = new Point(256, 196);
             numericUpDown1.Name = "numericUpDown1";
-            numericUpDown1.Size = new Size(200, 26);
+            numericUpDown1.Size = new Size(109, 26);
             numericUpDown1.TabIndex = 9;
             // 
             // ofdProduto
@@ -260,6 +261,7 @@
             Name = "frm_CadastroProdutos";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "Cadastro de Produto";
+            Load += frm_CadastroProdutos_Load;
             ((System.ComponentModel.ISupportInitialize)picImagemProduto).EndInit();
             gpbSituacao.ResumeLayout(false);
             gpbSituacao.PerformLayout();
