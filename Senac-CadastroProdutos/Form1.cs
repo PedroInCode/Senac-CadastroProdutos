@@ -39,9 +39,11 @@ namespace Senac_CadastroProdutos
 
         private void btnSalvar_Click(object sender, EventArgs e)
         {
+            ValidarCampos();
+
             string nome = txtNomeProduto.Text;
             int idCategoria = Convert.ToInt32(cbmCategoria.SelectedValue);
-            decimal preco = Convert.ToDecimal(txtPreco.Text);
+            decimal precoProduto = Convert.ToDecimal(txtPreco.Text);
             int quantidade = Convert.ToInt32(nudQuantidade.Value);
 
             //Recuperando a situação do produto (Ativo ou Inativo) com base no RadioButton selecionado
@@ -56,7 +58,7 @@ namespace Senac_CadastroProdutos
             Produto produto = new Produto(
                 nome,
                 idCategoria,
-                preco,
+                precoProduto,
                 quantidade,
                 situacao,
                 strImagem,
@@ -71,6 +73,34 @@ namespace Senac_CadastroProdutos
             else
             {
                 MessageBox.Show("Erro ao salvar o produto.", "Erro", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
+
+        private void ValidarCampos()
+        {
+            if (string.IsNullOrWhiteSpace(txtNomeProduto.Text))
+            {
+                MessageBox.Show("O campo Nome do Produto é obrigatório.", "Atenção", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                txtNomeProduto.Focus();
+                return;
+            }
+            if (cbmCategoria.SelectedIndex == -1)
+            {
+                MessageBox.Show("Selecione uma categoria para o produto.", "Atenção", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                cbmCategoria.Focus();
+                return;
+            }
+            if (nudQuantidade.Value <= 0)
+            {
+                MessageBox.Show("A quantidade do produto deve ser maior que zero.", "Atenção", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                nudQuantidade.Focus();
+                return;
+            }
+            if (string.IsNullOrWhiteSpace(txtPreco.Text) || !decimal.TryParse(txtPreco.Text, out decimal preco) || preco <= 0)
+            {
+                MessageBox.Show("Informe um preço válido para o produto.", "Atenção", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                txtPreco.Focus();
+                return;
             }
         }
     }
